@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Low-noise automated preset for AI-assisted development",
+  "extends": [
+    "config:best-practices", // SHA/Digest固定、devDepsピン留め、週次lock更新、放置検知
+    ":timezone(Asia/Tokyo)",
+    "schedule:daily", // 毎日早朝にまとめて実行
+    "group:allNonMajor", // minor/patch を1本のPRに集約
+    ":automergeMinor", // 0系含む minor/patch/pin/lock をCI通過で自動マージ
+    ":automergeDigest", // Docker/Actions の Digest 更新も自動マージ
+  ],
+
+  // サプライチェーン対策（対応PMとは双方向同期し、長い方を採用）
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
+
+  // 脆弱性対応（GitHub標準アラート + OSV.dev の両方で即座にPR作成）
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "addLabels": ["security"],
+  },
+
+  // ラベルで識別
+  "labels": ["renovate"],
+
+  // 対応不要時は自動クローズし、未解決CVEのみサマリー表示
+  "dependencyDashboard": {
+    "labels": ["renovate"],
+    "autoclose": true,
+    "osvVulnerabilitySummary": "unresolved",
+  },
+
+  // major は個別PRを作成し、自動マージ対象外のままラベルで識別
+  "major": {
+    "addLabels": ["major"],
+  },
+}
