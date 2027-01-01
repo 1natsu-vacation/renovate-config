@@ -4,7 +4,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>1natsu-vacation/renovate-config"
+    "github>1natsu-vacation/renovate-config:default.json5"
   ],
   // example: if you need negate　some default presets
   "ignorePresets": [
