@@ -25,7 +25,7 @@
 ### Validate config
 
 ```bash
-npx --package renovate -c 'renovate-config-validator path/to/config.json5'
+npx --package renovate -- renovate-config-validator --no-global path/to/config.json5
 ```
 
 ### Print resolved config
